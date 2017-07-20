@@ -104,6 +104,12 @@ examples of those files in the `extra/` directory):
 * `$HOPE/.vimrc.postconf`: override plugins configuration, change themes, add
   your own features...
 
+__Gallery__
+-----------
+
+![Vimmic default config](https://github.com/CharlesGueunet/vimmic/blob/dev/extra/Vimmic_default.png?raw=true)
+Default configuration with the Nerd Tree pane
+
 __Inspiration__
 ----------------
 
