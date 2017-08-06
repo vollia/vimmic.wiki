@@ -1,8 +1,13 @@
-
 VimMic is well-documented vim configuration along with a set of plugins for the
 Vim text editor. It stand for Vim Make It Clever and is aimed to keep this
-editor light and efficient. It should be easy to use for anyone who is familiar
-with Vim.
+editor light and efficient. It should be easy to use and customize for anyone
+who is familiar with Vim.
+
+__CHANGELOG__
+--------------
+
+You may need to Update your `.vimrc.preconf` and `.vimrc.postconf`.
+Adding and removing plugins use a new syntax described in the help.
 
 __Install__
 -----------
@@ -54,30 +59,28 @@ ln -s ~/.vimrc $XDG_CONFIG_HOME/nvim/init.vim
 __How to use__
 --------------
 
-* The default Leader Key is `,`.
+* The default Leader Key is `,` (it is recomanded to rebind capslock on it).
 * You can press `;` instead of `:`
 * If you want persistant undo (survive vim restart) create a `.undodir/`
   folder in the Vimmic installation folder.
 * If you want to display saved session at Vim startup, save them in
   `sessions/` folder in the Vimmic installation folder.
-* You can see the Vimmic keymap with the command: `:map`.
+* You can see the Vimmic keymap with the command: `:map` or with 3x leader.
 
 You may need to restart Vim for your changes to the configuration to apply.
 
-Please read the list of [plugins mapping](Keymap.md) and the
-[plugin configuration](Config.md) documentations as they are well documented
+Please read the Vimmic's help ( `:help vimmic` ) as it is well documented
 and provide many tips and tricks!
 
 ### Enabling / disabling plugins
 
-If you want to disable / enable plugins, you can use the `$HOME/.vimrc.preconf`
-file to force our plugin manager (Dein) to add / remove a plugin. More details
-are available in the sample in `extra/.vimrc.preconf.sample`.
+As described in the *vimmic-config* help, if you want to disable / enable
+plugins, you can use the `$HOME/.vimrc.preconf` file to force our plugin
+manager (Dein) to add / remove a plugin. More details are available in the
+sample in `extra/vimrc.preconf.sample`.
 
-Do not forget to reload your configuration by:
-* restarting vim
-* running `:Update`
-* restarting vim again.
+Do not forget to restart your Vim afterward,
+the editor can ask you to call `:Update` if nedded.
 
 __Structure__
 --------------
@@ -101,21 +104,31 @@ examples of those files in the `extra/` directory):
 
 * `$HOME/.vimrc.preconf`: tweak vimmic by adding or disabling plugins, changing
   the leader key, disabling part of the configuration...
-* `$HOPE/.vimrc.postconf`: override plugins configuration, change themes, add
+* `$HOME/.vimrc.postconf`: override plugins configuration, change themes, add
   your own features...
 
 __Gallery__
 -----------
 
-![Vimmic default config](https://github.com/CharlesGueunet/vimmic/blob/dev/extra/Vimmic_default.png?raw=true)
-Default configuration. On the left we see the NerdTree pane to navigate in the project. The *Install* word is highlighted by the search.
+![Vimmic default config](http://dev.gueunetcharles.com/doc/vim/Vimmic_default.png)
+Default configuration. On the left we see the NerdTree pane to navigate in the
+project. The *Install* word is highlighted by the search.
 
-![Vimmic quantum](https://github.com/CharlesGueunet/vimmic/blob/dev/extra/Vimmic_quantum.png?raw=true)
-The configuration using true-colors colorscheme as explained in the sample *.vimrc.preconf* and *.vimrc.postconf* of the extra folder. Here, we see on the left the Nerd Tree with the project files, the Undo Tree with the historic of the current file modification and on the right the Tag bar with the current function highlighted.
-Moreover, Git information are shown on the left of the text.
+![Vimmic quantum](http://dev.gueunetcharles.com/doc/vim/Vimmic_quantum.png)
+The configuration using true-colors colorscheme as explained in the sample
+*.vimrc.preconf* and *.vimrc.postconf* of the extra/ folder. Here, we see on the
+left the Nerd Tree with the project files, the Undo Tree with the historic of
+the current file modification and on the right the Tag bar with the current
+function highlighted. Moreover, Git information are shown on the left of the
+text.
 
-![Vimmic code](https://github.com/CharlesGueunet/vimmic/blob/dev/extra/Vimmic_completion.png?raw=true)
-For code development, the left window shows the error reported on the editor line 15. The right window shows the clever completion (Ctrl-x x).
+![Vimmic Visual Shortcuts](http://dev.gueunetcharles.com/doc/vim/Vimmic_visualSC.png)
+To learn Vimmic, you can use the Visual Shortcut panel. (Triple leader)
+
+![Vimmic code](http://dev.gueunetcharles.com/doc/vim/Vimmic_completion.png)
+For code development, the left window shows the error reported on the editor
+line 15. The right window shows the clever completion (Ctrl-x x).
+
 
 __Inspiration__
 ----------------
@@ -124,15 +137,19 @@ This configuration have started by a look at
 [spf13](https://github.com/spf13/spf13-vim), another vim distribution.
 spf13 is great but heavy so I decided to make my own configuration much lighter.
 
-For the navigation and some highlight, I used advices of
+Another great distribution is [SpaceVim](https://github.com/SpaceVim/SpaceVim), but here
+again this configuration is really complexe and most of the configuration should be made using
+thier own defined functions.
+
+For the navigation and some highlight, we used
 [this post](http://nvie.com/posts/how-i-boosted-my-vim/)
 
 Lots of idea where taken from the
 [jetbrains ide](https://www.jetbrains.com/) wich are among the best ones.
 
 For those who want to use space as the leader key,
-[this](https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/)
-website could be usefull.
+[this website](https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/)
+can be usefull.
 
 For later, build tools and shortcut might come from [this conf](https://github.com/xmementoit/vim-ide.git).
 
