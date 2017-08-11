@@ -3,12 +3,6 @@ Vim text editor. It stand for Vim Make It Clever and is aimed to keep this
 editor light and efficient. It should be easy to use and customize for anyone
 who is familiar with Vim.
 
-__CHANGELOG__
---------------
-
-You may need to Update your `.vimrc.preconf` and `.vimrc.postconf`.
-Adding and removing plugins use a new syntax described in the help.
-
 __Install__
 -----------
 
@@ -122,8 +116,9 @@ the current file modification and on the right the Tag bar with the current
 function highlighted. Moreover, Git information are shown on the left of the
 text.
 
-![Vimmic Visual Shortcuts](http://dev.gueunetcharles.com/doc/vim/Vimmic_visualSC.png)
-To learn Vimmic, you can use the Visual Shortcut panel. (Triple leader)
+![Vimmic Visual Shortcuts](http://dev.gueunetcharles.com/doc/vim/Vimmic_Shortcuts.png)
+To learn Vimmic, the help pages are your firends, but you can also use the
+Visual Shortcut panel. (Triple leader)
 
 ![Vimmic code](http://dev.gueunetcharles.com/doc/vim/Vimmic_completion.png)
 For code development, the left window shows the error reported on the editor
