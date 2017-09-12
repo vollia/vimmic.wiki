@@ -3,6 +3,8 @@ Vim text editor. It stand for Vim Make It Clever and is aimed to keep this
 editor light and efficient. It should be easy to use and customize for anyone
 who is familiar with Vim.
 
+Tested on : C,CPP,Ruby,Go,*sh,Latex,XML/HTML,Javascript
+
 __Install__
 -----------
 
