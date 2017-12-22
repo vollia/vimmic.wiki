@@ -3,8 +3,6 @@ Vim text editor. It stand for Vim Make It Clever and is aimed to keep this
 editor light and efficient. It should be easy to use and customize for anyone
 who is familiar with Vim.
 
-Tested on : C,CPP,Ruby,Go,*sh,Latex,XML/HTML,Javascript
-
 __Install__
 -----------
 
@@ -32,24 +30,26 @@ Quick installation script:
 ```bash
 VIMMIC_DIR=".vimmic"
 cd ~
-git clone --recursive https://github.com/CharlesGueunet/vimmic.git "${VIMMIC_DIR}"
+git clone https://github.com/CharlesGueunet/vimmic.git "${VIMMIC_DIR}"
 ln -sf "${VIMMIC_DIR}"/.vimrc .
 ```
 
-Notice you can use whatever you want in `$VIMMIC_DIR`, as long as you do not
-modify the directory path afterward (as it may break the symbolic link).
-You can even put your Vim configuration inside the `$HOME/.config` folder.
+Notice you can use whatever you want in `$VIMMIC_DIR` (including inside `.config`),
+as long as you do not modify the directory path afterward (as it may break the
+symbolic link).
 
 If you want to update all plugins at once, simply run `:Update` in Vim.
 
 ### Neovim
 
 For those who would like to try with [neovim][neovim], use the following
-snippet to link your vim configuration with your neovim configuration:
+snippet to link your vim configuration with your neovim configuration,
+change the `$VIMMIC_DIR` accordingly:
 
 ```bash
+VIMMIC_DIR="~/.vimmic"
 mkdir -p ${XDG_CONFIG_HOME:=$HOME/.config}
-ln -s ~/.vim $XDG_CONFIG_HOME/nvim
+ln -s ${VIMMIC_DIR} $XDG_CONFIG_HOME/nvim
 ln -s ~/.vimrc $XDG_CONFIG_HOME/nvim/init.vim
 ```
 
@@ -61,10 +61,10 @@ __How to use__
 
 * The default Leader Key is `,` (it is recomanded to rebind capslock on it).
 * You can press `;` instead of `:`
-* If you want persistant undo (survive vim restart) create a `.undodir/`
-  folder in the Vimmic installation folder.
+* If you want persistant undo (survive vim restart) create a 
+  `.undodir/` folder in the Vimmic installation folder.
 * If you want to display saved session at Vim startup, save them in
-  `sessions/` folder in the Vimmic installation folder.
+  `.sessions/` folder in the Vimmic installation folder.
 * You can see the Vimmic keymap with the command: `:map` or with 3x leader.
 
 You may need to restart Vim for your changes to the configuration to apply.
@@ -74,13 +74,12 @@ and provide many tips and tricks!
 
 ### Enabling / disabling plugins
 
-As described in the *vimmic-config* help, if you want to disable / enable
-plugins, you can use the `${VIMMIC_DIR}/.vimrc.preconf` file to force our plugin
-manager (Dein) to add / remove a plugin. More details are available in the
-sample in `extra/vimrc.preconf.sample`.
+As described in the *vimmic-config* help, if you want to add / remove
+plugins, you can use the `${VIMMIC_DIR}/custom.toml` or `${VIMMIC_DIR}/disable.toml`
+files (simple syntax) to manage the list of plugins.
 
 Do not forget to restart your Vim afterward,
-the editor can ask you to call `:Update` if nedded.
+the editor will ask you to call `:Update` if nedded.
 
 __Structure__
 --------------
@@ -90,8 +89,10 @@ Other files do not affect them (the *.vimrc* load them)
 
     ${VIMMIC_DIR}/         # Vimmic install directory
       .vimrc               # Loads Vimmic environment, configuration and plugins
+      default.toml         # Default plugins list
+      default_ft.toml      # Plugins loaded only on specific file types
       config/
-        editor.vim         # Original vim config (files, buffers, search...)
+        editor.vim         # Behaviour config (files, buffers, search...)
         shortcuts.vim      # Defines some shortcuts on the original vim functionalities
         functions.vim      # Some cool functions to update all plugins, fold, debug...
         plugins/           # per-plugin related configuration. Files should use the following sections:
@@ -99,35 +100,36 @@ Other files do not affect them (the *.vimrc* load them)
                            #   Shortcuts: Mapping for this plugin
                            #   Theme: Colors configuration for this plugin
 
-We also use two other files defined in the user home directory (you can see
-examples of those files in the `extra/` directory):
+For personnal configuration, you can ceate two files:
 
-* `${VIMMIC_DIR}/.vimrc.preconf`: tweak vimmic by adding or disabling plugins, changing
-  the leader key, disabling part of the configuration...
+* `${VIMMIC_DIR}/.vimrc.preconf`: tweak vimmic by changing the leader key, colors,
+  disabling part of the configuration...
 * `${VIMMIC_DIR}/.vimrc.postconf`: override plugins configuration, change themes, add
   your own features...
+
+Examples of those files in the `extra/` folder and the help *vimmic-config* gives some details.
 
 __Gallery__
 -----------
 
-![Vimmic default config](http://dev.gueunetcharles.com/doc/vim/Vimmic_default.png)
-Default configuration. On the left we see the NerdTree pane to navigate in the
+![Vimmic default config](http://charles.gueunet.fr/doc/vim/Vimmic_low_colors.png)
+Default configuration on a low color terminal. On the left we see the NerdTree pane to navigate in the
 project. The *Install* word is highlighted by the search.
 
-![Vimmic quantum](http://dev.gueunetcharles.com/doc/vim/Vimmic_quantum.png)
+![Vimmic quantum](http://charles.gueunet.fr/doc/vim/Vimmic_quantum.png)
 The configuration using true-colors colorscheme as explained in the sample
 *.vimrc.preconf* and *.vimrc.postconf* of the extra/ folder. Here, we see on the
 left the Nerd Tree with the project files, the Undo Tree with the historic of
-the current file modification and on the right the Tag bar with the current
+the current file modifications and on the right the Tag bar with the current
 function highlighted. Moreover, Git information are shown on the left of the
 text.
 
-![Vimmic Visual Shortcuts](http://dev.gueunetcharles.com/doc/vim/Vimmic_Shortcuts2.png)
+![Vimmic Visual Shortcuts](http://charles.gueunet.fr/doc/vim/Vimmic_shortcuts.png)
 To learn Vimmic, the help pages are your firends, but you can also use the
-Visual Shortcut panel. (Triple leader)
+Visual Shortcut panel. (Summon by pressin three times `leader`)
 
-![Vimmic code](http://dev.gueunetcharles.com/doc/vim/Vimmic_completion.png)
-For code development, the left window shows the error reported on the editor
+![Vimmic code](http://charles.gueunet.fr/doc/vim/Vimmic_completion.png)
+For code development, the left window shows an error (`t` is not printable) reported on the editor
 line 15. The right window shows the clever completion (Ctrl-x x).
 
 
@@ -162,7 +164,7 @@ Some tricks about buffer and viml evaluation come from
 __Copyright__
 -------------
 
-This git is maintained by **Charles Gueunet** \<charles.gueunet+vimconf@gmail.com\>
+This git is maintained by **Charles Gueunet** \<charles.gueunet+vimmic@gmail.com\>
 
 Copyright (C) 2016 Charles Gueunet
 
