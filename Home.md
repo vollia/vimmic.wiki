@@ -79,7 +79,7 @@ plugins, you can use the `${VIMMIC_DIR}/custom.toml` or `${VIMMIC_DIR}/disable.t
 files (simple syntax) to manage the list of plugins.
 
 Do not forget to restart your Vim afterward,
-the editor will ask you to call `:Update` if nedded.
+the editor will ask you to call `:Update` if needed.
 
 __Structure__
 --------------
