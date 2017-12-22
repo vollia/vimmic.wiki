@@ -148,7 +148,7 @@ For the navigation and some highlight, we used
 [this post](http://nvie.com/posts/how-i-boosted-my-vim/)
 
 Lots of idea where taken from the
-[jetbrains ide](https://www.jetbrains.com/) which are among the best ones.
+[jetbrains ide](https://www.jetbrains.com/) which is among the best ones.
 
 For those who want to use space as the leader key,
 [this website](https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/)
