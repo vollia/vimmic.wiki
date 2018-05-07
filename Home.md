@@ -1,7 +1,19 @@
 VimMic is well-documented vim configuration along with a set of plugins for the
 Vim text editor. It stand for Vim Make It Clever and is aimed to keep this
-editor light and efficient. It should be easy to use and customize for anyone
-who is familiar with Vim.
+editor light and efficient.
+
+__Key Features__
+----------------
+
+This configuration is not intrusive and should not confict with Vim default use.
+
+By default, leader is defined on coma.
+* Mnemonic shortcuts (press leader three times to see them)
+* Clever completion (Ctrl-X X to trigger, Ctrl-Space to navigate) and Syntax checking (asynchronous)
+* Fast travel (file/buffers/tags...) and new operator/scopes
+* Versionning, history and macro view integration
+* Fully customizable
+* ...
 
 __Install__
 -----------
@@ -39,6 +51,16 @@ as long as you do not modify the directory path afterward (as it may break the
 symbolic link).
 
 If you want to update all plugins at once, simply run `:Update` in Vim.
+
+### Windows
+
+For windows, clone this repository wherever you want. As symlink are not managed
+in a Unix-like way, juste create a *_vimrc* file in your home containing the following:
+
+```vim
+let $MYVIMRC='Path to the .vimrc file in vimmic'
+source $MYVIMRC
+```
 
 ### Neovim
 
@@ -126,7 +148,7 @@ text.
 
 ![Vimmic Visual Shortcuts](http://charles.gueunet.fr/doc/vim/Vimmic_shortcuts.png)
 To learn Vimmic, the help pages are your firends, but you can also use the
-Visual Shortcut panel. (Summoned by pressing three times `{leader}`)
+Visual Shortcut panel. (Summon by pressin three times `{leader}`)
 
 ![Vimmic code](http://charles.gueunet.fr/doc/vim/Vimmic_completion.png)
 For code development, the left window shows an error (`t` is not printable) reported on the editor
@@ -152,7 +174,7 @@ Lots of idea where taken from the
 
 For those who want to use space as the leader key,
 [this website](https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/)
-can be useful.
+can be usefull.
 
 For later, build tools and shortcut might come from [this conf](https://github.com/xmementoit/vim-ide.git).
 
